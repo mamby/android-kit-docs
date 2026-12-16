@@ -169,11 +169,12 @@ List items place the icon centered inside the shared card surface's 48 dp
 leading gutter; Kit pads the body separately. Grid items overlay it at the card's
 top-start corner without narrowing the body; the corner follows layout direction.
 
-Share the same `AndroidKitListSelection` with Page or SearchPage and the enclosing
-`AndroidKitFloatingNavigation`. These owners replace the header, suppress ordinary
-actions/search/floating controls and hide compact or expanded navigation. Suppression
+Share the same `AndroidKitListSelection` with Page or SearchPage; the enclosing
+`AndroidKitFloatingNavigation` observes it. These owners replace the header, suppress
+ordinary actions/search/floating controls and hide the compact bottom navigation. The
+vertical bar in landscape and wide windows never hides and keeps navigating. Suppression
 is explicit: host-owned controls outside these owners must observe `state.isActive`.
-The selection header ignores immersive title-bar hiding. Search retains its query
+The selection header ignores immersive chrome hiding. Search retains its query
 and scroll position, clears focus/IME on entry and hides recent-history controls.
 
 X, system Back and Escape clear selection. While a bulk action runs, these exits,
@@ -193,9 +194,11 @@ The demo shares Pin/Unpin, Share and Delete across these two surfaces. Item menu
 callbacks remain single-item operations; bulk callbacks retain their explicit
 completion, cancellation and failure contract.
 
-Selection is deliberately not saved: recreation starts in normal mode. Hoist the
-owner per logical page, not into a retained singleton or ViewModel. Normal navigation
-away disposes the page owner. Selection does not persist data.
+Selection mode and selected IDs survive configuration changes (for example rotation)
+through saved instance state; a pending bulk action never restores as busy, and restored
+IDs are reconciled against the current eligible set. Hoist the owner per logical page,
+not into a retained singleton or ViewModel. Popping the page disposes the page owner.
+Selection does not persist data.
 
 ## Typed sorting
 
