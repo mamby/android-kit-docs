@@ -70,8 +70,10 @@ whole bar.
 A page that opts into `immersiveChrome` also hides the navigation bar, in either
 orientation: the vertical bar slides past the start edge and the horizontal bar past the
 bottom edge, and each inset collapses with it so the body grows into the space instead of
-keeping an empty gutter. The composed page owns that visibility and the bar mirrors it, so
-leaving the page brings the bar back. Immersion is a separate input from selection and
+keeping an empty gutter. In a multi-pane layout the bar stays hidden while any composed
+page requests immersion. Showing chrome or leaving a pane releases its request. If the
+title and actions disappear while hidden, an unconsumed tap or the accessibility action
+can still restore the controls. Immersion is a separate input from selection and
 search, so it never shows the menu button or the bottom-edge swipe zone.
 
 Hiding chrome releases the clearance it occupied rather than reserving empty space: the
@@ -101,3 +103,18 @@ The demo and Personal Health Vault use this renderer. Local Events currently use
 Navigation 2 and sets its NavHost enter, exit and pop transitions to `None`.
 Its predictive Back uses no entering motion and keeps the current page until the
 gesture finishes, matching the Kit page policy.
+
+## Upgrading from 0.1.85
+
+Recompile every module that calls the changed APIs, including precompiled libraries.
+The navigation item constructor now takes `AndroidKitBadge`, including when the badge
+argument is omitted. Replace `AndroidKitNavigationBadge(label, description)` with
+`AndroidKitBadge(label = label, contentDescription = description)`. The second positional
+argument now takes an icon. Choose the tone on `AndroidKitBadge`.
+Move `drawerSelectedBadgeColor` and `drawerUnselectedBadgeColor` overrides to
+`AndroidKitFloatingNavigationColors.badgeColors`. The new colors apply by tone
+across both selection states.
+
+Rename the `AndroidKitPage` argument `titleBarImmersiveMode` to `immersiveChrome`.
+It also hides floating navigation and ordinary floating actions. Search and selection
+controls remain available.

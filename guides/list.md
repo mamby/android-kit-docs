@@ -194,11 +194,12 @@ The demo shares Pin/Unpin, Share and Delete across these two surfaces. Item menu
 callbacks remain single-item operations; bulk callbacks retain their explicit
 completion, cancellation and failure contract.
 
-Selection mode and selected IDs survive configuration changes (for example rotation)
-through saved instance state; a pending bulk action never restores as busy, and restored
-IDs are reconciled against the current eligible set. Hoist the owner per logical page,
-not into a retained singleton or ViewModel. Popping the page disposes the page owner.
-Selection does not persist data.
+Compose retains selection mode and selected IDs in memory during configuration changes
+such as rotation. Even Select all on a large list leaves IDs out of saved instance state.
+The owner reconciles selection with the current eligible IDs. Cancellation of a bulk
+action releases its busy state. Hoist the owner once per logical page. Removing it from
+composition outside configuration recreation or losing the process clears selection.
+The list and grid scroll positions still use saved instance state.
 
 ## Typed sorting
 

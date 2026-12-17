@@ -1,0 +1,97 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.mamby.androidkit",
+    "module": "localization",
+    "version": "0.1.88",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.mamby.androidkit",
+          "module": "foundation",
+          "version": {
+            "requires": "0.1.88"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "localization-0.1.88.aar",
+          "url": "localization-0.1.88.aar",
+          "size": 29282,
+          "sha512": "ef54b27772e57cae46f799d27ed8e7ba64943934cd5d67f85cec2c6cedaa14f940d4f61c486f2975fa35b9514e7679e1a552601d122132c8c94c20deb1e775ac",
+          "sha256": "c2cfe6325f42db8352beb736aa11f5f3628681ab3adc23d0343002943329d7e4",
+          "sha1": "f4b9feff6866ab5460e8816f00c6eb5e847eb1e7",
+          "md5": "210c13900b0c9088ae79b37f49596a00"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.8.0"
+          }
+        },
+        {
+          "group": "net.mamby.androidkit",
+          "module": "foundation",
+          "version": {
+            "requires": "0.1.88"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "localization-0.1.88.aar",
+          "url": "localization-0.1.88.aar",
+          "size": 29282,
+          "sha512": "ef54b27772e57cae46f799d27ed8e7ba64943934cd5d67f85cec2c6cedaa14f940d4f61c486f2975fa35b9514e7679e1a552601d122132c8c94c20deb1e775ac",
+          "sha256": "c2cfe6325f42db8352beb736aa11f5f3628681ab3adc23d0343002943329d7e4",
+          "sha1": "f4b9feff6866ab5460e8816f00c6eb5e847eb1e7",
+          "md5": "210c13900b0c9088ae79b37f49596a00"
+        }
+      ]
+    }
+  ]
+}
