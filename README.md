@@ -30,8 +30,10 @@ python scripts/import_guides.py --source <path-to-android-kit>
 Edit consumer guidance in the matching Kit checkout's `docs` directory.
 The importer copies selected guide bodies and adapts headings and links for Jekyll.
 Keep maintainer-only trial notes in the Kit checkout.
-The Kit's `scripts/stage-docs-release.ps1` runs this importer automatically after
-staging and verifying the compiled packages. Review the imported examples and
+Register each new public guide in `GUIDES` in `scripts/import_guides.py` and
+`_data/navigation.yml`. The Kit's `scripts/stage-docs-release.ps1` runs the importer
+with `--check` before staging, then writes the guides after verifying the packages.
+Review the imported examples and
 commit the packages and guides together. The site uses one release version.
 
 ## Maven distribution

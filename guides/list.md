@@ -253,9 +253,9 @@ descending, such as Name ↑, with a full spoken description. Kit derives this
 segment from the same `sort` that orders the records.
 Without `sort`, the component preserves its supplied source order.
 
-The List demo supplies typed collection counts and its active numeric filter;
-Kit composes its summary. Its Filter submenu changes the supplied collection and eligible
-selection IDs; the summary scrolls with the records in both List and Grid.
+The List demo opens [AndroidKitFilters]({{ site.baseurl }}{% link guides/filters.md %}) from the page action flyout.
+Apply updates the collection, eligible selection IDs and summary together.
+The summary scrolls with the records in both List and Grid.
 
 ## Pinning
 

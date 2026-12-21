@@ -9,6 +9,7 @@ GUIDES = {
     "navigation": ("Navigation", "Connect host-owned routes and back stacks to Kit's immediate page renderer.", "Foundations"),
     "button": ("Buttons", "Choose a text button variant and configure its colors.", "Components"),
     "list": ("Lists and selection", "Declare list and grid items, context actions, swipe deletion and bulk selection.", "Components"),
+    "filters": ("Filters", "Edit choices and ranges in a sheet opened from any host control.", "Components"),
     "section-card": ("Section cards", "Present actions, switches, sliders and information through typed entries.", "Components"),
     "settings": ("Settings", "Declare one complete settings catalog with persistent values and global search.", "Components"),
     "search-page": ("Search pages", "Search typed application content with shared chrome and page-scoped history.", "Components"),
@@ -22,6 +23,7 @@ GUIDES = {
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--source", type=Path, required=True)
+parser.add_argument("--check", action="store_true", help="Validate guide sources and links without writing files")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 known = set(GUIDES) | {"localization", "component-contract"}
@@ -35,19 +37,20 @@ def convert_links(match):
     return "({{ site.baseurl }}{% link guides/" + name + ".md %}" + anchor + ")"
 
 
+pages = {}
 for name, (title, description, section) in GUIDES.items():
     content = (args.source / "docs" / f"{name}.md").read_text(encoding="utf-8")
     content = re.sub(r"\A# [^\n]+\n+", "", content)
     content = re.sub(r"\(([a-z][a-z0-9-]*)\.md(#[^)]*)?\)", convert_links, content)
     header = f"---\ntitle: {title}\ndescription: {description}\npermalink: /guides/{name}/\nsection: {section}\n---\n"
-    (root / "guides" / f"{name}.md").write_text(header + content, encoding="utf-8", newline="\n")
+    pages[root / "guides" / f"{name}.md"] = header + content
 
 notices = (args.source / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
 notices = notices.replace(
     "(compose/src/main/resources/META-INF/LICENSE-MATERIAL-SYMBOLS)",
     "(https://www.apache.org/licenses/LICENSE-2.0)",
 )
-(root / "THIRD_PARTY_NOTICES.md").write_text(notices, encoding="utf-8", newline="\n")
+pages[root / "THIRD_PARTY_NOTICES.md"] = notices
 license_text = (root / "LICENSE").read_text(encoding="utf-8")
 license_header = """---
 title: License and notices
@@ -68,5 +71,10 @@ license of an application's own code.
 ```text
 """
 notices = notices.replace("# Third-party notices", "## Third-party notices", 1).replace("## Lucide", "### Lucide", 1)
-(root / "license.md").write_text(license_header + license_text.rstrip() + "\n```\n\n" + notices, encoding="utf-8", newline="\n")
-print(f"Imported {len(GUIDES)} usage guides and third-party notices.")
+pages[root / "license.md"] = license_header + license_text.rstrip() + "\n```\n\n" + notices
+if args.check:
+    print(f"Validated {len(GUIDES)} usage guides and third-party notices.")
+else:
+    for path, content in pages.items():
+        path.write_text(content, encoding="utf-8", newline="\n")
+    print(f"Imported {len(GUIDES)} usage guides and third-party notices.")

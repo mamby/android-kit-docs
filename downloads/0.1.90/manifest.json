@@ -1,0 +1,386 @@
+{
+  "version": "0.1.90",
+  "group": "net.mamby.androidkit",
+  "files": [
+    {
+      "path": "downloads/0.1.90/LICENSE.txt",
+      "sha256": "457906cc2cfe13e42335a5f3e3c40c88abb79e157099139b7360aa6ae88ea1e0",
+      "size": 1090
+    },
+    {
+      "path": "downloads/0.1.90/LICENSE.txt.sha256",
+      "sha256": "55140143cf59eefb2f26c82308ac3e6663bf8247e29a4c19e5ba71f920d94c96",
+      "size": 65
+    },
+    {
+      "path": "downloads/0.1.90/THIRD_PARTY_NOTICES.txt",
+      "sha256": "e197acb9c267b96f6209f4d699dfc5da9a6f5ca34a76750037ba74f201b4fa6e",
+      "size": 2649
+    },
+    {
+      "path": "downloads/0.1.90/THIRD_PARTY_NOTICES.txt.sha256",
+      "sha256": "8e0583253b95b90e75208438740985345e8ba068ff129a59901d4c1222e80610",
+      "size": 65
+    },
+    {
+      "path": "downloads/0.1.90/validate-androidkit-resources.gradle",
+      "sha256": "5f85a33c97812043f33607e993342d0d5b25c23b0f0e3fa3a28b09b5e2e8c82b",
+      "size": 14041
+    },
+    {
+      "path": "downloads/0.1.90/validate-androidkit-resources.gradle.sha256",
+      "sha256": "8039d781a9d5608de1ec1ed33f51954d59b8a443b5180e18161c5a9db480ca5b",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.module",
+      "sha256": "eccfa7aa10037f6693d979027fcad883790de462080173129edf705d4106cc6e",
+      "size": 2012
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.module.md5",
+      "sha256": "5f3fe791df83b58f086905754685871edeb5d94d255a0350e0b38688bf3f268b",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.module.sha1",
+      "sha256": "35647aa04852c0ce44f44a0329484348540a6936cc9183966226614041ffad40",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.module.sha256",
+      "sha256": "a01e6440572c324b28167d206c5ea58165ae0f458251c6cff6ba5fb268fe39a0",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.module.sha512",
+      "sha256": "e0afbcf721b181dfe16fbf0ac4d4f387b48e491687cb4a0470e061017ca443fc",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.pom",
+      "sha256": "30e915414d5e9edae9795eab73fef25b50b134ddca3c266d055d28e289bc5908",
+      "size": 2048
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.pom.md5",
+      "sha256": "c9caaafa41558c84d7dfc11eebb4881e79b30e425a969c4bc782d3407b99d1d8",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.pom.sha1",
+      "sha256": "880cdbcf39bcc406a66199ecfc39e86afa4f1e73b1646cc5a96396fed16dfee1",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.pom.sha256",
+      "sha256": "fcaf213507f75da211f1d271eabfc42fc9e6f2a5b6a406082d88d71567ef64b8",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/bom/0.1.90/bom-0.1.90.pom.sha512",
+      "sha256": "7e92ceef4dce162da100662365f229864538184bbfd6bb6f8525b99df0827ad4",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.aar",
+      "sha256": "2277ae89cf4b5c96ded0ff8086d981b0b562f08400d8fdc92ca8afa8501f1b21",
+      "size": 1743203
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.aar.md5",
+      "sha256": "01ecad117c8dc5957cab7edc7fbd6bababf21faa4421a27b2187f827db8da41d",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.aar.sha1",
+      "sha256": "b57e8f4570ff74cad48088608d6bcf70891d0602afb92c1983df80c8090e144b",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.aar.sha256",
+      "sha256": "5c2a584b916fcbb12afc9733af917dac508f5c1f365c4b95abccde13ffba3411",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.aar.sha512",
+      "sha256": "92945bf66cc1e67a6d008b7a5c2c46ccbc9d72347bf13d2b0e512422aa6cd006",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.module",
+      "sha256": "e43c7159696ee46ba6ea55ceb0dc473f9cd34516a115007125a9ef0bd42af3a5",
+      "size": 5209
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.module.md5",
+      "sha256": "eaae13d8c06ab839be451c03287f8f4b68445c0ded080731106812402fbc2298",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.module.sha1",
+      "sha256": "babb860f1f9465d69ecdda845292d96298b08d79e1b364ea7329ae268d64893c",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.module.sha256",
+      "sha256": "4b6b4ae9117593d5acd172bc1338c31d64c4075f035ce676a9535f196f1f0ea8",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.module.sha512",
+      "sha256": "630d7878e65a90391689b32b24dc1ebd17716941214338055706511c2c89048c",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.pom",
+      "sha256": "38e15aa76bc37100abbf4c5d87a83fb3b3d7c4b381718537a2fc19d71f7b24f3",
+      "size": 3938
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.pom.md5",
+      "sha256": "293356893000454a54edae72dfe1f9bf455609217eb5b66b637de4f716a92bf3",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.pom.sha1",
+      "sha256": "a3019c370dc7d693ff86d4ae5134daa6b8b1d16b83e827ecab0a0e1b0183c73a",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.pom.sha256",
+      "sha256": "bc4412ab77a93e4c363b78bcaf5a1dd142e0ea7e0588d033c5fc3f7e91bc4836",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/compose/0.1.90/compose-0.1.90.pom.sha512",
+      "sha256": "c9626693452c41f24b891b40bfa1d4645f20da74ca45035d1e9bd41ef9d24abc",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.aar",
+      "sha256": "9bb3f7405769dff494da7350ef4fb4bf06b740d7f350d1809fdc36c7c33e6cff",
+      "size": 4473
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.aar.md5",
+      "sha256": "806a8eb03a43ae7401593a6d13a8fda9af3a5e89e7bebbdaecd6fc5aa667368f",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.aar.sha1",
+      "sha256": "6f365161d240c98f6627dec3f56ddb2a39c6812fae6b13de6db8e4a8bc1084fc",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.aar.sha256",
+      "sha256": "d3f8e488cda5ec2c340df899fc8a1a44beac3a50f0517467204a994ee22d03d2",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.aar.sha512",
+      "sha256": "ca1ed61faa19f2e2efee81792def8754947440dbc80469bc4d1a6de2de8ee319",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.module",
+      "sha256": "24a1b5d76df4370a63b135f52c1ecba02933ed1e78854115799e44031dcb44be",
+      "size": 2271
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.module.md5",
+      "sha256": "8ace903a9b5280cb46696ca248a91fdb676bcd85799d1fbb6404a25abff4ed10",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.module.sha1",
+      "sha256": "7785760c3e951f3fe5043b82b643fc38d8f513c087e8810a334abb9148d37c3f",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.module.sha256",
+      "sha256": "cff450edb6a35048db6f64645d827d7023ccf1130b2ddefaff55f0e11ad02434",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.module.sha512",
+      "sha256": "ec280da3d9f3b2feff02565b7d7443c756e692a5486f40357beb6a8c485ac6e9",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.pom",
+      "sha256": "e00fe39030da4c47282400362483d10cc429a326eea3a87e63fa81d33b2789fe",
+      "size": 1537
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.pom.md5",
+      "sha256": "617bf12c0c33076ef7a704788cb12c3f2bceabe0894d203229fbdf9fab6af0a4",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.pom.sha1",
+      "sha256": "d8908de825133400bcc7dd2761d9774e3967db148676ad57a82741b2c8b26f04",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.pom.sha256",
+      "sha256": "03aba6efaa93917155ec80ea4c0a0caac129a9ecb860b31dd0b9eed310d565da",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/foundation/0.1.90/foundation-0.1.90.pom.sha512",
+      "sha256": "5cef4eec9d1bd764204b05716df0bb474ffe71930bc9bc35e65af5bbca677921",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.aar",
+      "sha256": "62dcab64d1e220bd01c638e169cc88f292418a866ad020126f6835736a423562",
+      "size": 30353
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.aar.md5",
+      "sha256": "7b27617178a03a78f6b362af0f4c470f827fb459667f3e3c31e34f8a938f23c7",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.aar.sha1",
+      "sha256": "ef87b57d4a4d28338c5e9d181b6bfba35241d5a20c8fa4232453a14b307845b7",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.aar.sha256",
+      "sha256": "af7631ce27fe58e47d3fc36372e4e517e4ef7b6a9d1fb2aa5d549808b4043a13",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.aar.sha512",
+      "sha256": "aa846b88002eef06711922fde747bc175aad136a7f8d7295d5b4ebc499ba3666",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.module",
+      "sha256": "ecd5d37a0e460841a6d535007f8e30e48e7fe67faa434a6dddc6a6f1b1146aac",
+      "size": 2777
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.module.md5",
+      "sha256": "11f3ded968e8b635081555ebb80ea629011823516096573907ee8295236c8ea2",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.module.sha1",
+      "sha256": "842fda3fb3c8bf4f0fcfea6b76e1338e9dd15dc1c738946ac94b6184acab9c3a",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.module.sha256",
+      "sha256": "f8a5d3405ec5e003c62a2ec21b50802a70f5ca0fa140e80b3c89f91d66b8f865",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.module.sha512",
+      "sha256": "8fb8f469918e500ff1262491cd98718f58888ff0a834a695e2cc46a01df0fd5e",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.pom",
+      "sha256": "7ce99d51053225ef53a5e81398da1e7653d6481a61f5480a99e7f85d3c8cf6bd",
+      "size": 1919
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.pom.md5",
+      "sha256": "2895ca42899f81e0bca8ce3c16377940ce481d056a8d046cb72f7607f860e24b",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.pom.sha1",
+      "sha256": "b4f5289e482bcc47ec653e558edb35108b9c47be8d0939fb04bf8575afbb62af",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.pom.sha256",
+      "sha256": "aa0aea18b6959d46aa42edb01f5d3f6170a7ad9884c41ae6ca97152b679575a3",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/localization/0.1.90/localization-0.1.90.pom.sha512",
+      "sha256": "67c6d85eb471815a63e8480cd27fa28f3c34e4657ce8a6263e12ce6933dfa121",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.aar",
+      "sha256": "1b914e5efaf8e5ee66801cd91bfc2e7720762a4c6dacf68e9a746e7beef2f5b1",
+      "size": 19236
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.aar.md5",
+      "sha256": "d94db1f1f8e44bfddbb0fe616c27ad05be5f498e63c1023d5a7681972dfcc39a",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.aar.sha1",
+      "sha256": "5e1ba1cca68dbeb3cb0403287f5efcbbe7fa2e8c3097ddaf75a47022aed05ce9",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.aar.sha256",
+      "sha256": "145de6adbbc83f989a15d17490a3cbd3d3da79903bbfd9860d338a76163299b6",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.aar.sha512",
+      "sha256": "25bb877a498f19d0d7564913800cd2524b442a84abbbaadc474aae4eac998748",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.module",
+      "sha256": "6395573ab7531c6859ed3cf1d91678d8e87b5a515bcbdc8724ba73dbb08b8bde",
+      "size": 3488
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.module.md5",
+      "sha256": "bbc08b31b38ea90d1f80d309a5f3a84b226735c4001f93f80a4f1a859c703e5a",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.module.sha1",
+      "sha256": "4bf5b9111a166607e842b7a59049c4514aae7c34f0c1ada4fa8bcbefb565d3ca",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.module.sha256",
+      "sha256": "c1fca541720a69b59ad7c655b93a3e3ce9c117bc73d5704e798a8d078ff9a7bb",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.module.sha512",
+      "sha256": "303468433255ce019c4ee77b9b833706a9284372a753a6de2bf845ca958269e1",
+      "size": 129
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.pom",
+      "sha256": "66adbf4dc5f65cd15debb438d7a3a8dbe72a1c10145395952dd5c7d95bf33a79",
+      "size": 2348
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.pom.md5",
+      "sha256": "78fde447f2cc7fb875b096befc170d5e48400c4c4fed3c84549ac5458dcf470b",
+      "size": 33
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.pom.sha1",
+      "sha256": "94c4d1d3da329db8387154117933cef789d0dd60a7ef7fbec29d35e5d142d8b2",
+      "size": 41
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.pom.sha256",
+      "sha256": "770aed8ee1ad51e85946d82dc0e3e1858f481a98b0d31573361c47a25c9fbc7d",
+      "size": 65
+    },
+    {
+      "path": "maven/net/mamby/androidkit/navigation3/0.1.90/navigation3-0.1.90.pom.sha512",
+      "sha256": "0be13b6b60eb8d2002c2f7a54fccaf1a2823fd2799117314d2d03c059564182c",
+      "size": 129
+    }
+  ]
+}

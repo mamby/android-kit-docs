@@ -155,3 +155,8 @@ All search and dictation strings are present in every locale listed by the exist
 localization contract. Its schema and locale inventory are unchanged: the build
 gate discovers string keys from the AAR resources, so no JSON schema or locale
 change is needed for new vocabulary.
+
+Hosts that prohibit dictation throughout the app can remove the library's
+RECORD_AUDIO declaration at manifest merge time. Kit omits the microphone
+when the installed package does not declare that permission. Runtime denial
+continues to use the standard explanation and permission flow.

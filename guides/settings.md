@@ -181,3 +181,16 @@ are migrated to disabled and cleared before loading. Former separate
 About history is left in storage and is not displayed or merged into Settings;
 this avoids revealing previously hidden subpage queries. General SearchPage
 history preferences use the enabled policy described in [SearchPage]({{ site.baseurl }}{% link guides/search-page.md %}).
+
+## Recovery and write ordering
+
+Settings reserves the history key "settings". Use a different stable page key
+for each independent content search. UI submissions to one store are processed
+in order. A failed read reports the error and offers Retry. Retrying reads the
+existing file and never substitutes empty data for a failed read.
+
+Encrypted preferences use a distinct purpose-specific Android Keystore alias.
+Existing encrypted preferences remain readable and move to that alias on the
+next write. After that write, Kit versions that only support the version 1
+envelope (including 0.1.88) cannot read those preferences. Account for this
+when planning a rollback. History files keep their original keys and format.

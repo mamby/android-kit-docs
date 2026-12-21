@@ -1,0 +1,125 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.mamby.androidkit",
+    "module": "navigation3",
+    "version": "0.1.89",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.mamby.androidkit",
+          "module": "compose",
+          "version": {
+            "requires": "0.1.89"
+          }
+        },
+        {
+          "group": "androidx.navigation3",
+          "module": "navigation3-runtime",
+          "version": {
+            "requires": "1.2.2"
+          }
+        },
+        {
+          "group": "androidx.navigation3",
+          "module": "navigation3-ui",
+          "version": {
+            "requires": "1.2.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "navigation3-0.1.89.aar",
+          "url": "navigation3-0.1.89.aar",
+          "size": 19236,
+          "sha512": "781f6ea182cea25dad3ad3d0824f47ee371f0797fd617be4227e4b520b01e2d622a41a8067ec8d10abf4a37561e2805ac47d7bc3f09ec45000c151ee6d511c6b",
+          "sha256": "1b914e5efaf8e5ee66801cd91bfc2e7720762a4c6dacf68e9a746e7beef2f5b1",
+          "sha1": "f51fda0190d4f22c1d87602fbc6774db10b33557",
+          "md5": "e8f21d28a036494739215c807fa92c45"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose.material3.adaptive",
+          "module": "adaptive-navigation3",
+          "version": {
+            "requires": "1.4.0-alpha03"
+          }
+        },
+        {
+          "group": "net.mamby.androidkit",
+          "module": "compose",
+          "version": {
+            "requires": "0.1.89"
+          }
+        },
+        {
+          "group": "androidx.navigation3",
+          "module": "navigation3-runtime",
+          "version": {
+            "requires": "1.2.2"
+          }
+        },
+        {
+          "group": "androidx.navigation3",
+          "module": "navigation3-ui",
+          "version": {
+            "requires": "1.2.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "navigation3-0.1.89.aar",
+          "url": "navigation3-0.1.89.aar",
+          "size": 19236,
+          "sha512": "781f6ea182cea25dad3ad3d0824f47ee371f0797fd617be4227e4b520b01e2d622a41a8067ec8d10abf4a37561e2805ac47d7bc3f09ec45000c151ee6d511c6b",
+          "sha256": "1b914e5efaf8e5ee66801cd91bfc2e7720762a4c6dacf68e9a746e7beef2f5b1",
+          "sha1": "f51fda0190d4f22c1d87602fbc6774db10b33557",
+          "md5": "e8f21d28a036494739215c807fa92c45"
+        }
+      ]
+    }
+  ]
+}
