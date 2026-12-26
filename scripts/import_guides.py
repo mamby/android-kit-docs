@@ -1,8 +1,12 @@
 """Import selected public usage documentation, never library implementation files."""
 
 import argparse
+import html
+import posixpath
 import re
+from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 GUIDES = {
     "theme": ("Themes and colors", "Configure the palette and supported colors while preserving Kit's shared design.", "Foundations"),
@@ -26,22 +30,83 @@ parser.add_argument("--source", type=Path, required=True)
 parser.add_argument("--check", action="store_true", help="Validate guide sources and links without writing files")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
-known = set(GUIDES) | {"localization", "component-contract"}
+
+# Keep examples out of both the heading index and link rewriting.
+BLOCK = re.compile(
+    r"^ {0,3}(?P<fence>`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}(?P=fence)[`~]*[ \t]*$|\Z)"
+    r"|<!--.*?-->", re.MULTILINE | re.DOTALL,
+)
+LINK = re.compile(
+    BLOCK.pattern
+    + r"|(?P<ticks>`+).*?(?P=ticks)"
+    r"|(?P<prefix>\]\(\s*|^ {0,3}\[[^\]\n]+\]:[ \t]*)"
+    r"(?P<href><[^>\n]+>|(?:[^\s()]|\([^()\s]*\))+)", re.MULTILINE | re.DOTALL,
+)
+HEADING = re.compile(
+    r"^(?:#{1,6}[ \t]+(.+)|([^ \t\n].*)\n(?:=+|-+)[ \t]*$)", re.MULTILINE,
+)
 
 
-def convert_links(match):
-    name = match.group(1)
-    anchor = match.group(2) or ""
-    if name not in known:
-        raise ValueError(f"Unpublished documentation link: {name}.md")
-    return "({{ site.baseurl }}{% link guides/" + name + ".md %}" + anchor + ")"
+def heading_ids(body):
+    """Mirror the site's Kramdown GFM IDs for guide headings."""
+    counts = Counter()
+    ids = set()
+    for match in HEADING.finditer(BLOCK.sub("", body)):
+        text = (match[1] or match[2]).strip()
+        explicit = re.search(r"\s+\{#([^\s}]+)\}$", text)
+        if explicit:
+            ids.add(explicit[1])
+            continue
+        text = re.sub(r"\s+#+$", "", text)
+        text = re.sub(r"\[([^\]]+)\]\([^)]+\)|<[^>]+>", r"\1", text)
+        # GFM replaces each space separately and numbers repeated IDs from 1.
+        slug = re.sub(r"[^\w \t-]", "", html.unescape(text).lower())
+        slug = re.sub(r"[ \t]", "-", slug)
+        ids.add(f"{slug}-{counts[slug]}" if counts[slug] else slug)
+        counts[slug] += 1
+    return ids
 
+
+def convert_links(source, body, headings):
+    def convert(match):
+        if not match["href"]:
+            return match[0]
+        href = match["href"].removeprefix("<").removesuffix(">")
+        url = urlsplit(href)
+        if url.scheme or url.netloc or url.path.startswith(("/", "{")):
+            return match[0]
+        path = unquote(url.path)
+        if path and not path.lower().endswith(".md"):
+            return match[0]
+        target = posixpath.normpath(path) if path else source
+        if target not in headings:
+            parser.error(f"{source}: Unpublished documentation link: {href}")
+        if url.fragment and unquote(url.fragment) not in headings[target]:
+            parser.error(f"{source}: Missing heading: {href}")
+        if not path:
+            return match[0]
+        link = "{{ site.baseurl }}{% link guides/" + target + " %}" + href[len(url.path):]
+        return match["prefix"] + (f"<{link}>" if match["href"].startswith("<") else link)
+
+    return LINK.sub(convert, body)
+
+
+# Index the incoming bodies first, including forward references. The layout
+# renders the removed title without an ID. Only editorial guides use site files.
+bodies = {}
+for name in GUIDES:
+    filename = f"{name}.md"
+    content = (args.source / "docs" / filename).read_text(encoding="utf-8")
+    bodies[filename] = re.sub(r"\A# [^\n]+(?:\n+|$)", "", content)
+headings = {filename: heading_ids(body) for filename, body in bodies.items()}
+for filename in ("localization.md", "component-contract.md"):
+    content = (root / "guides" / filename).read_text(encoding="utf-8")
+    headings[filename] = heading_ids(re.sub(r"\A---\n.*?\n---\n", "", content, flags=re.DOTALL))
 
 pages = {}
 for name, (title, description, section) in GUIDES.items():
-    content = (args.source / "docs" / f"{name}.md").read_text(encoding="utf-8")
-    content = re.sub(r"\A# [^\n]+\n+", "", content)
-    content = re.sub(r"\(([a-z][a-z0-9-]*)\.md(#[^)]*)?\)", convert_links, content)
+    filename = f"{name}.md"
+    content = convert_links(filename, bodies[filename], headings)
     header = f"---\ntitle: {title}\ndescription: {description}\npermalink: /guides/{name}/\nsection: {section}\n---\n"
     pages[root / "guides" / f"{name}.md"] = header + content
 

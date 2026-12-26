@@ -33,8 +33,14 @@ Keep maintainer-only trial notes in the Kit checkout.
 Register each new public guide in `GUIDES` in `scripts/import_guides.py` and
 `_data/navigation.yml`. The Kit's `scripts/stage-docs-release.ps1` runs the importer
 with `--check` before staging, then writes the guides after verifying the packages.
-Review the imported examples and
-commit the packages and guides together. The site uses one release version.
+Both modes validate relative Markdown guide links and heading fragments against
+the incoming guides and the published Localization and Component ownership pages.
+Use `theme.md#reading-shared-scales` or `./theme.md#reading-shared-scales` for a
+guide and `#reading-shared-scales` within the same page. Run the importer tests
+with `python -B -m unittest discover -s test` without a Kit checkout.
+
+Review the imported examples and commit the packages and guides together.
+The site uses one release version.
 
 ## Maven distribution
 
